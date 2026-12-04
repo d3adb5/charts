@@ -1,0 +1,36 @@
+suite: StatefulSet
+
+templates:
+  - statefulset.yaml
+
+tests:
+  - it: disables service links by default
+    asserts:
+      - equal:
+          path: spec.template.spec.enableServiceLinks
+          value: false
+
+  - it: enables service links when requested
+    set:
+      enableServiceLinks: true
+    asserts:
+      - equal:
+          path: spec.template.spec.enableServiceLinks
+          value: true
+
+  - it: has a startup probe by default
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe
+          value:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+
+  - it: omits the startup probe when set to null
+    set:
+      startupProbe: null
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].startupProbe

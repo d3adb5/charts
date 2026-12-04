@@ -53,6 +53,16 @@ resources: {}
   #   cpu: 100m
   #   memory: 128Mi
 
+# Inject environment variables for every Service in the namespace.
+enableServiceLinks: false
+
+# Startup probe for the StatefulSet container. Set to null to disable.
+startupProbe:
+  tcpSocket:
+    port: http
+  periodSeconds: 10
+  failureThreshold: 30
+
 livenessProbe:
   tcpSocket:
     port: http
