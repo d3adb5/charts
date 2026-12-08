@@ -13,6 +13,16 @@ entries:
   ddclient:
   - apiVersion: v2
     appVersion: 4.0.0
+    created: "2026-12-08T02:20:34.89612583Z"
+    description: Update dynamic DNS entries for accounts on DynDNS services
+    digest: 7d1d86106dc909a12d8b60b8d2fc38222fd5c7ba08db1789a927fe5c7c7970f3
+    name: ddclient
+    type: application
+    urls:
+    - https://github.com/d3adb5/charts/releases/download/ddclient-0.3.0/ddclient-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 4.0.0
     created: "2026-02-19T10:23:41.557848649Z"
     description: Update dynamic DNS entries for accounts on DynDNS services
     digest: 5e3d1e06695c4466785948ad4ecf9c52a1089f4fca64edbe90930c2f415a5259
@@ -265,4 +275,4 @@ entries:
     urls:
     - https://github.com/d3adb5/charts/releases/download/unpackerr-0.1.0/unpackerr-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T10:49:00.816065854Z"
+generated: "2026-12-08T02:20:34.896363923Z"
